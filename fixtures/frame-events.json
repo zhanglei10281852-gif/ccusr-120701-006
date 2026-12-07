@@ -1,0 +1,148 @@
+{
+  "early_sources": [
+    {
+      "sensor": "left",
+      "boot": 4,
+      "epoch": 7,
+      "trigger_local_us": 25000,
+      "edge_common_bound_us": [
+        31170,
+        31174
+      ],
+      "row_count": 12,
+      "capture": "capture-L1"
+    },
+    {
+      "sensor": "right",
+      "boot": 9,
+      "epoch": 12,
+      "trigger_local_us": 25120,
+      "edge_common_bound_us": [
+        31171,
+        31176
+      ],
+      "row_count": 12,
+      "capture": "capture-R1"
+    }
+  ],
+  "light_actual": [
+    {
+      "reference": "REF-13",
+      "bench": "left",
+      "from_common_us": 31169,
+      "until_common_us": 31949,
+      "lux": [
+        490,
+        510
+      ]
+    },
+    {
+      "reference": "REF-13",
+      "bench": "left",
+      "from_common_us": 31949,
+      "until_common_us": 32101,
+      "lux": [
+        195,
+        205
+      ]
+    },
+    {
+      "reference": "REF-13",
+      "bench": "left",
+      "from_common_us": 32101,
+      "until_common_us": 33000,
+      "lux": [
+        490,
+        510
+      ]
+    },
+    {
+      "reference": "REF-15",
+      "bench": "right",
+      "from_common_us": 31169,
+      "until_common_us": 33000,
+      "lux": [
+        490,
+        510
+      ]
+    }
+  ],
+  "display": [
+    {
+      "at": 39,
+      "site": "screen",
+      "event": "offered",
+      "frame": "still-12",
+      "card": "tile-11",
+      "accepted_blank": 7
+    },
+    {
+      "at": 40,
+      "site": "display-R",
+      "event": "actual-scanout",
+      "frame": "still-12",
+      "blank": 7
+    },
+    {
+      "at": 44,
+      "site": "drawer",
+      "event": "preview-taken",
+      "card": "tile-11",
+      "frame": "still-12",
+      "scope": [
+        0,
+        6
+      ]
+    },
+    {
+      "at": 51,
+      "site": "camera-R",
+      "event": "boot",
+      "boot": 10,
+      "formerly_received_epoch": 12
+    },
+    {
+      "at": 65,
+      "site": "display-R",
+      "event": "reconfigured",
+      "map": "guide-D5",
+      "pending": "still-new-13",
+      "actual_blank": 17
+    },
+    {
+      "at": 67,
+      "site": "screen",
+      "event": "late-old-proof",
+      "frame": "still-12",
+      "scope": [
+        0,
+        6
+      ]
+    },
+    {
+      "at": 70,
+      "site": "drawer",
+      "event": "returned",
+      "card": "tile-11",
+      "frame": "still-12"
+    }
+  ],
+  "next_capture": {
+    "sensor": "right",
+    "boot": 10,
+    "epoch": 13,
+    "mount": "guide-D5",
+    "object": "tile-correction-17",
+    "requested_rows": [
+      [
+        4,
+        7
+      ],
+      [
+        8,
+        10
+      ]
+    ],
+    "full_reuse_requires_same_lens_and_light": true
+  }
+}

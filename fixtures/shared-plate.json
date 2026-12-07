@@ -1,0 +1,142 @@
+{
+  "prior_commits": {
+    "left": {
+      "card": "old-front-21",
+      "held_at": "screen",
+      "left_from_table_at_ms": 90
+    },
+    "right": {
+      "card": "old-drawer-07",
+      "held_at": "drawer",
+      "left_from_table_at_ms": 91
+    }
+  },
+  "current_samples": {
+    "left": {
+      "card": "tile-new-L",
+      "stage": "art-table-L",
+      "preview_slot": [
+        1010,
+        1160
+      ],
+      "preview_scope": [
+        0,
+        6
+      ],
+      "deadline_ms": 2000
+    },
+    "right": {
+      "card": "tile-new-R",
+      "stage": "art-table-R",
+      "preview_slot": [
+        1020,
+        1185
+      ],
+      "preview_scope": [
+        6,
+        12
+      ],
+      "deadline_ms": 1980
+    }
+  },
+  "reference_resource": {
+    "available_ms": [
+      1000,
+      1800
+    ],
+    "id": "photodiode-C3",
+    "transfer_ms": 35,
+    "minimum_cal_ms": {
+      "left": 480,
+      "right": 520
+    },
+    "locked_continuously": true
+  },
+  "conditional": {
+    "left-first": {
+      "mount_at": 1000,
+      "calibration_finished_at": 1480,
+      "full_scene": [
+        1500,
+        1660
+      ],
+      "local_receipt": {
+        "site": "drawer",
+        "card": "tile-new-L",
+        "physical_at": 1720,
+        "type": "calibrated-print"
+      },
+      "other_preview": {
+        "site": "screen",
+        "card": "tile-new-R",
+        "physical_at": 1185
+      }
+    },
+    "right-first": {
+      "mount_at": 1000,
+      "calibration_finished_at": 1520,
+      "full_scene": [
+        1540,
+        1700
+      ],
+      "local_receipt": {
+        "site": "drawer",
+        "card": "tile-new-R",
+        "physical_at": 1780,
+        "type": "calibrated-print"
+      },
+      "other_preview": {
+        "site": "screen",
+        "card": "tile-new-L",
+        "physical_at": 1160
+      }
+    }
+  },
+  "capture_followup": {
+    "card": "tile-correction-17",
+    "actual_holder": "drawer",
+    "camera_request_at": 2040,
+    "previous_displayed_card": "tile-old-14",
+    "new_display_blank": 19,
+    "expected_render_width": 16,
+    "old_map": "guide-B3",
+    "new_map": "guide-D5",
+    "origin_points": [
+      [
+        0,
+        0
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        15,
+        11
+      ]
+    ],
+    "measured_new_points": [
+      [
+        14.5,
+        0.7
+      ],
+      [
+        0.6,
+        1.3
+      ],
+      [
+        13.8,
+        10.1
+      ],
+      [
+        1.1,
+        9.4
+      ]
+    ],
+    "landmark_error_px": 0.15
+  }
+}

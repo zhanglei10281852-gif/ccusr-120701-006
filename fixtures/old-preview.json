@@ -1,0 +1,14 @@
+{
+  "card": "archive-card-12",
+  "calibration": "left-old-2",
+  "pixel_sha256": "eb4c81e7cad57827370eb17375cc0237dd42ab71e9e15ac5a6577bc24cfbc410",
+  "valid_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "original_site": "screen"
+}

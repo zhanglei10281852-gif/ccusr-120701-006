@@ -1,0 +1,159 @@
+{
+  "left": {
+    "sensor": "L-74",
+    "mount": "guide-A2",
+    "epoch": 7,
+    "boot": 4,
+    "temp_c": [
+      19,
+      23
+    ],
+    "black_range": [
+      38,
+      45
+    ],
+    "white_illumination_lux": [
+      490,
+      510
+    ],
+    "sensitivity_range": [
+      0.98,
+      1.02
+    ],
+    "dark_ref": "left-dark.bin",
+    "flat_ref": "left-flat.bin",
+    "pixel_mask": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "maps": {
+      "guide-A2": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          15,
+          11
+        ]
+      ],
+      "target": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          15,
+          11
+        ]
+      ]
+    }
+  },
+  "right": {
+    "sensor": "R-42",
+    "mount": "guide-B3",
+    "epoch": 12,
+    "boot": 9,
+    "temp_c": [
+      18,
+      25
+    ],
+    "black_range": [
+      178,
+      186
+    ],
+    "white_illumination_lux": [
+      490,
+      510
+    ],
+    "sensitivity_range": [
+      0.97,
+      1.03
+    ],
+    "dark_ref": "right-dark.bin",
+    "flat_ref": "right-flat.bin",
+    "pixel_mask": [
+      [
+        1,
+        5
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "maps": {
+      "guide-B3": [
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "target": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          15,
+          11
+        ]
+      ]
+    }
+  },
+  "constraints": {
+    "integration_us": 400,
+    "row_clock_us": 120,
+    "sample_maximum": {
+      "left": 1023,
+      "right": 4095
+    },
+    "pixel_denominator_min": 120,
+    "acceptable_gray_uncertainty": 8,
+    "minimum_registered_marker_overlap": 4,
+    "preview_can_keep_missing": true,
+    "full_archive_requires_all_adopted_rows": true
+  }
+}

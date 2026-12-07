@@ -1,0 +1,118 @@
+{
+  "measurement": {
+    "first_scene_id": "tile-contrast-L",
+    "bench": "left",
+    "deadline_common_us": 1659000,
+    "take_previews_while_waiting": true,
+    "evidence_time_budget_us": 45000,
+    "max_trial_count": 5
+  },
+  "teacher_targets": [
+    {
+      "name": "reflective-edge",
+      "map": "guide-A2",
+      "polygon": [
+        [
+          0,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "quantile": 0.9,
+      "accepted_native_fraction": [
+        0.55,
+        0.82
+      ]
+    },
+    {
+      "name": "dark-engraving",
+      "map": "guide-A2",
+      "polygon": [
+        [
+          8,
+          6
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "quantile": 0.25,
+      "accepted_native_fraction": [
+        0.22,
+        0.5
+      ]
+    }
+  ],
+  "right_followup": {
+    "card": "tile-correction-17",
+    "bench": "right",
+    "targets": [
+      {
+        "name": "dark-engraving-after-remount",
+        "map": "guide-D5",
+        "polygon": [
+          [
+            8,
+            6
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "quantile": 0.25,
+        "accepted_native_fraction": [
+          0.22,
+          0.5
+        ]
+      }
+    ],
+    "deadline_common_us": 2290000
+  },
+  "light_commands": [
+    {
+      "from_common_us": 1620000,
+      "to_common_us": 1634600,
+      "mode": "dim"
+    },
+    {
+      "from_common_us": 1634600,
+      "to_common_us": 1659000,
+      "mode": "bright"
+    }
+  ],
+  "release_horizon": {
+    "pending_review_can_use_cached_original": true,
+    "preserve_signed_original": true,
+    "reference_change_requires_new_claim": true,
+    "capacity_on_board": 2
+  }
+}
