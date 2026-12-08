@@ -9,3 +9,34 @@ node lamp.mjs 0 光源盘 为独立参考光源。末尾增加 left 或 right �
 node display.mjs left 0 屏盘（或right）是物理扫描屏，allocate 带 boot、card、frame、map，write 带 frame、first（字节偏移，从0顺接且16倍数）、bytes base64。整帧为192个读者灰度字节。arm 带 blank（目标垂直空白计数）；tick 带 blank，屏幕只在实际达到空白后更新 visible。重开丢待采用内存，保留此前屏上已显示的实体卡和像素。node optical.mjs 0 读头盘 对应显示屏盘 提供 HTTP GET /actual，独立读取当前实际卡、像素、图版和摘要；不负责图像资格。node print-desk.mjs drawer 0 盘 或 screen 可分别启动。GET/POST /cards，写入 site、card、frame、receipt、calibration、scope 及 kind(preview/accept/return)。接收台只登记真的在该端出现的操作，不推定相机色值。旧图柜读端 node legacy-pgm.mjs fixtures/old-preview.pgm fixtures/old-preview.json 只检查固定 PGM 原件、像素摘要和当前报告的有效行。
 `node raw-vault.mjs 0 封存盘` 是独立原件存储。TCP JSON 行，`open` 带 boot、card、source；`write` 带 card、first（字节偏移）及 bytes（base64），不超过 8192 字节；`flush` 带 card、真实写入内容的 sha256，物理持久后才可通过 `read` 带 card 读回。未刷入的写缓存可用 `drop` 丢弃，重启也丢失，已经保存的 card 不可覆盖。`status` 区分两者。封存盘只负责字节和摘要，不解码、追认或校验相机资料的标定资格。
 所有镜头、光源、台面与实体资料用于本地合成教学；没有实际光学设备依赖。
+
+## 驱动与交接程序（本仓库新增）
+
+这些程序只与仓库内的模拟设备在本机回环上通信，不接真实显微镜。两者都用实读回来的原生行片，不把显示预览当成测量，也不凭预算表或一批图片替代实际采集。
+
+- `lib/` 是公共层：`raw.mjs`（RAW10/RAW12 解包与编码、CRC 与片头身份）、`frame.mjs`（只按同一 boot/epoch 拼合行片）、`timing.mjs`（逐行真实积分区间与灯覆盖）、`calibration.mjs`（同装配校正、饱和与坏点、按目标的量化测量）、`mapping.mjs`（四点有界地标的透视拟合、反向装配、落到设备列）、`exposure.mjs`（按实拍和采用档位决定下一次照测，区分收敛 / 相邻档失效 / 时间或灯不够）、`schedule.mjs`（一套参考光电片的两台排期与出图承诺）、`session.mjs`（一台相机+灯+屏+光学读头+封存盘的工作流）、`control.mjs`（本地 HTTP 控制面）。
+- `camera-driver.mjs`：直接驱动相机板，可 status / configure / trigger / advance / read / read-frame / arm / hold / read-hold / release-hold / inspect。`read-frame` 按片头走回所有实际行，缺行列为未产生。
+- `session-driver.mjs`：每条命令可用 `--camera/--lamp/--display/--optical/--vault` 接本机设备盘；`script 脚本.json` 在一个常驻会话里按步执行（`assemble`、`calibrate-live`、`capture`、`measure`、`show`、`verify`、`physical`、`hold`、`archive`、`register`、`report`），与单条命令共用同一组规则。`replay` 用 fixtures 里真实落盘的行片跑完整核对（拒绝跨代拼接、逐行灯覆盖、分别量亮边与暗纹、两种参考灯选择、局部映射的行请求）。
+- `handoff-driver.mjs`：`schedule` / `branch` 给出教师可选的两种先后顺序及各自图柜能领的完整样图与另一台预览；`register-map` 产出落到设备列的行请求；`serve` 用 `--camera/--display/--optical/--vault` 起控制面；`card` 让受理端实际登记一件卡。
+- `acceptance-run.mjs`：一条命令起两台真实的本地相机、内置灯、屏、光学读头、封存盘与收件台，现场采集暗/平场和试件、实际展示并通过光学端核对、把原始行封存并独立读回、再登记一份收件。`CHOICE=left-first|right-first` 选参考光电片先给哪台。
+
+示例：
+
+```
+npm test
+node session-driver.mjs replay
+node handoff-driver.mjs schedule --shared fixtures/shared-plate.json --choice left-first
+node acceptance-run.mjs
+```
+
+现场会话可这样连一台真实本地台架（端口由各模拟器启动时打印）：
+
+```
+node session-driver.mjs script steps.json --bench right \
+  --camera <相机端口> --lamp <灯端口> --display <屏端口> \
+  --optical <光学端口> --vault <封存端口>
+```
+
+`steps.json` 例如：`{"steps":[{"op":"assemble","epoch":2,"orientation":"mirror","mount":"guide-D5","tempLo":18,"tempHi":25},{"op":"calibrate-live","integration":400,"gain":256,"triggerUs":1000,"chunks":"12"},{"op":"capture","mode":"scene","seed":5,"triggerUs":3000,"capture":"scene-1","chunks":"12"},{"op":"show","card":"card-R","frame":"scene-1","map":"guide-D5","blank":3,"fromCapture":true},{"op":"verify"},{"op":"hold","write":2,"claim":"raw-R"},{"op":"archive","claim":"raw-R","card":"vault-R"},{"op":"report","claim":"raw-R","optical":true}]}`。
+
+现场测量规则：只有新帧触发时才采用 `arm` 的积分/增益，未到新帧的旧帧仍用旧档并写进它自己的行片头；灯覆盖按每行自己的积分区间从灯盘记录计算，跨档的行只保留可观察范围与不确定区；旧校准片在 boot/epoch/装夹/温度带任一不匹配时整张失效；饱和像素缩暗后也不能当可恢复像素；显示只有到达真实垂直空白才算已展示，屏重开后待切缓冲丢失但已展示实体卡仍由光学端读回；只有外部已实际保存且独立读回的原生行才能在相机缓存丢失后继续复核原图。
